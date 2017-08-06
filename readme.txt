@@ -3,11 +3,11 @@ Contributors: arshidkv12
 Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=H5F3Z6S3MNTXA&lc=IN&item_name=wp%2dlogin%2dlimit&amount=5%2e00&currency_code=USD&button_subtype=services&bn=PP%2dBuyNowBF%3abtn_buynowCC_LG%2egif%3aNonHosted
 Tags: cf7, contact form 7, contact form 7 db, contact form db, contact form seven, contact form storage, export contact form, save contact form, wpcf7 
 Requires at least: 3.5
-Tested up to: 4.7.3
-Stable tag: 1.0.8
-License: GPLv2
+Tested up to: 4.8 
+Stable tag: 1.1.2
+License: GPLv2 
 
-Save and manage Contact Form 7 messages. Never lose important data. It is lightweight contact form 7 db plugin.
+Save and manage Contact Form 7 messages. Never lose important data. It is lightweight contact form 7 db plugin
   
 
 == Description ==
