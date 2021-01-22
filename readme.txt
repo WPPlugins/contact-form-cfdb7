@@ -4,7 +4,7 @@ Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=H5F3Z6S3
 Tags: cf7, contact form 7, contact form 7 db, contact form db, contact form seven, contact form storage, export contact form, save contact form, wpcf7
 Requires at least: 4.8
 Tested up to: 5.6
-Stable tag: 1.2.5.3
+Stable tag: 1.2.5.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Requires PHP: 5.6
@@ -15,7 +15,10 @@ Save and manage Contact Form 7 messages. Never lose important data. It is lightw
 == Description ==
 
 The "CFDB7" plugin saves contact form 7 submissions to your WordPress database. Export the data to a CSV file.
-By simply installing the plugin, it will automatically begin to capture form submissions from contact form 7.
+By simply installing the plugin, it will automatically begin to capture form submissions from contact form 7. 
+
+[CFDB7 vs flamingo](https://wpdebuglog.com/forums/topic/cfdb7-vs-flamingo/)
+
 
 = Features of CFDB 7 =
 
@@ -25,7 +28,7 @@ By simply installing the plugin, it will automatically begin to capture form sub
 * Easy to use and lightweight plugin
 * Developer friendly & easy to customize
 * Display all created contact form 7 form list.
-* Export CF7 DB (CF7 Database) data in CSV file
+* Export CF7 DB (CF7 Database - cf7db) data in CSV file
 
 = Pro Addons =
 * [CFDB7 DB Switcher](https://ciphercoin.com/downloads/cfdb7-database-switcher/)
@@ -57,6 +60,9 @@ Extensions : [Contact form 7 more Add-ons](https://ciphercoin.com/contact-form-7
 
 == Changelog ==
 
+= 1.2.5.4 =
+input sanitization 
+
 = 1.2.5.3 =
 Add index.php in cfdb7_uploads
 
@@ -69,23 +75,6 @@ UTF-8 CSV Export Fixed
 
 = 1.2.4.10 =
 Solved upload file issue 
-
-= 1.2.4.8 =
-Removed unwanted data  
-Removed data with key underscore (_)
-add_filter cfdb7_remove_underscore_data
-
-= 1.2.4.7 =
-Action hook name changed to cfdb7_before_save 
-
-= 1.2.4.6 =
-Optimized csv export memory usage 
-
-= 1.2.4.3 =
-Responsive issue fixed 
-
-= 1.2.4 =
-Fixed admin notification bug
 
 
 = 1.0.0 =

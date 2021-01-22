@@ -12,7 +12,6 @@ if (!defined( 'ABSPATH')) exit;
 class Cfdb7_Wp_Sub_Page
 {
     private $form_post_id;
-    private $search;
 
     /**
      * Constructor start subpage
@@ -79,8 +78,7 @@ class CFDB7_List_Table extends WP_List_Table
     {
 
         $this->form_post_id =  (int) $_GET['fid'];
-        $search = empty( $_REQUEST['s'] ) ? false :  esc_sql( $_POST['s'] );
-        echo $this->search;
+        $search = empty( $_REQUEST['s'] ) ? false :  esc_sql( $_REQUEST['s'] );
         $form_post_id  = $this->form_post_id;
 
         global $wpdb;
@@ -212,7 +210,7 @@ class CFDB7_List_Table extends WP_List_Table
         $data = array();
         global $wpdb;
         $cfdb         = apply_filters( 'cfdb7_database', $wpdb );
-        $search       = empty( $_REQUEST['s'] ) ? false :  esc_sql( $_POST['s'] );
+        $search       = empty( $_REQUEST['s'] ) ? false :  esc_sql( $_REQUEST['s'] );
         $table_name   = $cfdb->prefix.'db7_forms';
         $page         = $this->get_pagenum();
         $page         = $page - 1;
@@ -308,8 +306,9 @@ class CFDB7_List_Table extends WP_List_Table
             $form_ids = esc_sql( $_POST['contact_form'] );
 
             foreach ($form_ids as $form_id):
-
-                $results       = $cfdb->get_results( "SELECT * FROM $table_name WHERE form_id = $form_id LIMIT 1", OBJECT );
+                
+                $form_id       = (int) $form_id;
+                $results       = $cfdb->get_results( "SELECT * FROM $table_name WHERE form_id = '$form_id' LIMIT 1", OBJECT );
                 $result_value  = $results[0]->form_value;
                 $result_values = unserialize($result_value);
                 $upload_dir    = wp_upload_dir();
@@ -335,8 +334,9 @@ class CFDB7_List_Table extends WP_List_Table
         }else if( 'read' === $action ){
 
             $form_ids = esc_sql( $_POST['contact_form'] );
+            
             foreach ($form_ids as $form_id):
-
+   
                 $results       = $cfdb->get_results( "SELECT * FROM $table_name WHERE form_id = '$form_id' LIMIT 1", OBJECT );
                 $result_value  = $results[0]->form_value;
                 $result_values = unserialize( $result_value );
@@ -352,7 +352,8 @@ class CFDB7_List_Table extends WP_List_Table
 
             $form_ids = esc_sql( $_POST['contact_form'] );
             foreach ($form_ids as $form_id):
-
+                
+                $form_id       = (int) $form_id;
                 $results       = $cfdb->get_results( "SELECT * FROM $table_name WHERE form_id = '$form_id' LIMIT 1", OBJECT );
                 $result_value  = $results[0]->form_value;
                 $result_values = unserialize( $result_value );
@@ -458,7 +459,8 @@ class CFDB7_List_Table extends WP_List_Table
         submit_button( __( 'Apply', 'contact-form-cfdb7' ), 'action', '', false, array( 'id' => "doaction$two" ) );
         echo "\n";
         $nonce = wp_create_nonce( 'dnonce' );
-        echo "<a href='".$_SERVER['REQUEST_URI']."&csv=true&nonce=".$nonce."' style='float:right; margin:0;' class='button'>";
+
+        echo "<a href='".esc_html($_SERVER['REQUEST_URI'])."&csv=true&nonce=".$nonce."' style='float:right; margin:0;' class='button'>";
         _e( 'Export CSV', 'contact-form-cfdb7' );
         echo '</a>';
         do_action('cfdb7_after_export_button');
