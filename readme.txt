@@ -4,7 +4,7 @@ Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=H5F3Z6S3
 Tags: cf7, contact form 7, contact form 7 db, contact form db, contact form seven, contact form storage, export contact form, save contact form, wpcf7
 Requires at least: 4.8
 Tested up to: 5.6
-Stable tag: 1.2.5.4
+Stable tag: 1.2.5.8
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Requires PHP: 5.6
@@ -16,8 +16,6 @@ Save and manage Contact Form 7 messages. Never lose important data. It is lightw
 
 The "CFDB7" plugin saves contact form 7 submissions to your WordPress database. Export the data to a CSV file.
 By simply installing the plugin, it will automatically begin to capture form submissions from contact form 7. 
-
-[CFDB7 vs flamingo](https://wpdebuglog.com/forums/topic/cfdb7-vs-flamingo/)
 
 
 = Features of CFDB 7 =
@@ -48,6 +46,8 @@ Easy to export contact forms from database to PDF file
 Support : [http://www.ciphercoin.com/contact/](https://www.ciphercoin.com/contact/)
 Extensions : [Contact form 7 more Add-ons](https://ciphercoin.com/contact-form-7-database-cfdb7-add-ons/)
 
+[CFDB7 vs flamingo](https://wpdebuglog.com/forums/topic/cfdb7-vs-flamingo/)
+
 == Installation ==
 
 1. Download and extract plugin files to a wp-content/plugin directory.
@@ -60,8 +60,11 @@ Extensions : [Contact form 7 more Add-ons](https://ciphercoin.com/contact-form-7
 
 == Changelog ==
 
+= 1.2.5.8 =
+This is a security and maintenance release and we strongly encourage you to update to it immediately.
+
 = 1.2.5.4 =
-input sanitization 
+Input sanitization 
 
 = 1.2.5.3 =
 Add index.php in cfdb7_uploads
